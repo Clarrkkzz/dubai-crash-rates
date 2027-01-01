@@ -10,6 +10,10 @@ A Streamlit app that predicts how many traffic crashes per hour to expect in an 
 - **Compare areas:** a ranking of 226 areas, with a table you can download.
 - **How the model works:** the formula, the effect of each hour, the test results and the limits.
 
+![Prediction tab: expected crashes in Business Bay at 17:00 on a weekday, with a chart of the rate through the day](images/prediction.png)
+
+![Compare areas tab: bar chart of the 15 areas with the highest crash rates at 17:00 on a weekday](images/compare-areas.png)
+
 ## How it was made
 
 1. **Translate the incidents.** The incident types in the RTA data are in Arabic, so they were translated into English.
@@ -68,6 +72,7 @@ streamlit run main.py
 | `crash_model_training.ipynb` | Cleaning, counting, training and testing |
 | `requirements.txt` | Packages the app needs |
 | `.streamlit/config.toml` | App colours |
+| `images/` | Screenshots used in this README |
 
 The notebook was written on Kaggle and reads a dataset that is not included here, so it will not run as is. It also needs the `ISLP` and `scikit-learn` packages.
 
