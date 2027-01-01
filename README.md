@@ -28,6 +28,21 @@ A Streamlit app that predicts how many traffic crashes per hour to expect in an 
 
 Steps 3 to 5 are in `crash_model_training.ipynb`. The translation and the area matching were done beforehand and are not in this repository.
 
+## From the original data to the prepared data
+
+The original file has 787,291 rows and 6 columns, with the incident types in Arabic and no area names. Before the notebook, 8 columns were added:
+
+| New columns | What changed |
+|---|---|
+| `longitude`, `latitude` | In about 87% of the rows, the two coordinates were the wrong way round. These columns put them in the right order. |
+| `area`, `area_match` | The Dubai area for each location, and whether it fell inside the area's outline or was matched to the nearest place. |
+| `incident`, `category`, `severity` | The 235 different Arabic descriptions became 92 English incident types, with a broader category and a severity. |
+| `is_crash` | Whether the incident was a crash, rather than something like a breakdown or congestion. |
+
+![Seven sample rows before and after: the original columns with Arabic text and some swapped coordinates, then the added English columns](images/before-after.png)
+
+No rows were added or removed at this stage. Neither data file is included in this repository.
+
 ## The notebook, step by step
 
 These pictures show the code and output from `crash_model_training.ipynb`. Imports, repeated previews, the full coefficient table and a package warning are left out.
