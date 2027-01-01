@@ -1,5 +1,7 @@
 # Dubai crash rates
 
+**Live app:** [dubai-crash-rates.streamlit.app](https://dubai-crash-rates.streamlit.app)
+
 A Streamlit app that predicts how many traffic crashes per hour to expect in an area of Dubai, given the hour and whether it is a weekday or a weekend. The predictions come from a Poisson regression trained on traffic incident data from Dubai's Roads and Transport Authority (RTA).
 
 ## What the app shows
