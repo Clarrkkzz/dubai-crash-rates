@@ -28,6 +28,76 @@ A Streamlit app that predicts how many traffic crashes per hour to expect in an 
 
 Steps 3 to 5 are in `crash_model_training.ipynb`. The translation and the area matching were done beforehand and are not in this repository.
 
+## The notebook, step by step
+
+These pictures show the code and output from `crash_model_training.ipynb`. Imports, repeated previews, the full coefficient table and a package warning are left out.
+
+### 1. Load the data
+
+Each row is one traffic incident, with its time, place and type.
+
+![Notebook step 1: load the data](images/notebook/01-load.png)
+
+### 2. Keep only the crashes
+
+Breakdowns, congestion and other incidents are removed, along with records that have no usable Dubai area.
+
+![Notebook step 2: keep only the crashes](images/notebook/02-keep-crashes.png)
+
+### 3. Get the date and hour
+
+The time is turned into a real date, then split into the two parts the model needs.
+
+![Notebook step 3: get the date and hour](images/notebook/03-dates-hours.png)
+
+### 4. Remove duplicates and incomplete rows
+
+Some incidents appear more than once under the same ID, which would inflate the counts.
+
+![Notebook step 4: remove duplicates and incomplete rows](images/notebook/04-duplicates.png)
+
+### 5. Count the crashes
+
+Crashes are counted for each date, hour and area. Only combinations with at least one crash appear here.
+
+![Notebook step 5: count the crashes](images/notebook/05-count.png)
+
+### 6. Add the hours with no crashes
+
+Every area, day and hour gets a row, with 0 where nothing was recorded. Days with fewer than 40% of the usual number of crashes are left out, because recording may not have been working. About 97% of the rows are zero, so skipping this step would make the crash rates far too high.
+
+![Notebook step 6: add the hours with no crashes](images/notebook/06-add-zeros.png)
+
+### 7. Split by time and group the rows
+
+The model learns from January 2025 to June 2026 and is tested on July to December 2026. The training rows are then added up by area, hour and weekday or weekend, keeping the number of hours each total covers.
+
+![Notebook step 7: split by time and group the rows](images/notebook/07-split.png)
+
+### 8. Fit the Poisson regression
+
+Area and hour are treated as categories, so each one gets its own effect. `exposure` tells the model how many hours each count covers, so it learns a rate per hour.
+
+![Notebook step 8: fit the poisson regression](images/notebook/08-fit.png)
+
+### 9. Predict the rate and the chance of a crash
+
+The chance of at least one crash in an hour is 1 − e^(−rate). In Al Quoz Community at 14:00 on a weekday, it is about 46%.
+
+![Notebook step 9: predict the rate and the chance of a crash](images/notebook/09-predict.png)
+
+### 10. Test on months the model had not seen
+
+It predicted 29,225 crashes and 28,910 were recorded. It explains 22.3% of the Poisson deviance compared with using one average rate everywhere.
+
+![Notebook step 10: test on months the model had not seen](images/notebook/10-test.png)
+
+### 11. Save the results for the app
+
+The predicted rates and the trained model are saved for the Streamlit app.
+
+![Notebook step 11: save the results for the app](images/notebook/11-save.png)
+
 ## Results
 
 The model was trained on January 2025 to June 2026 and tested on July to December 2026, which it had not seen.
